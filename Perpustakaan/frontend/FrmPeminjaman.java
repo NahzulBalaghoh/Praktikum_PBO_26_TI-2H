@@ -23,6 +23,7 @@ public class FrmPeminjaman extends JFrame
         txtTanggalKembali.setText("");
         lblNamaAnggota.setText("Nama Anggota");
         lblJudulBuku.setText("Judul Buku");
+        Tema.terapkan(this, "FORM PEMINJAMAN");
     }
 
     public void tampilkanData()

@@ -21,6 +21,7 @@ public class FrmAnggota extends JFrame
         txtNama.setText("");
         txtAlamat.setText("");
         txtTelepon.setText("");
+        Tema.terapkan(this, "FORM ANGGOTA");
     }
 
     public void tampilkanData()

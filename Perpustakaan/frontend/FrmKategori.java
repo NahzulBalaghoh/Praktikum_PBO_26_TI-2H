@@ -20,6 +20,7 @@ public class FrmKategori extends JFrame
         txtIdKategori.setText("0");
         txtNama.setText("");
         txtKeterangan.setText("");
+        Tema.terapkan(this, "FORM KATEGORI");
     }
 
     public void tampilkanData()

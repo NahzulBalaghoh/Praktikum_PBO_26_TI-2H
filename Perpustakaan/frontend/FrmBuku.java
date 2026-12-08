@@ -4,7 +4,6 @@ package frontend;
 import backend.*;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.*; 
 
 public class FrmBuku extends JFrame
@@ -24,6 +23,7 @@ public class FrmBuku extends JFrame
         txtJudul.setText("");
         txtPenulis.setText("");
         txtPenerbit.setText("");
+        Tema.terapkan(this, "FORM BUKU");
     }
 
     public void tampilkanData()
