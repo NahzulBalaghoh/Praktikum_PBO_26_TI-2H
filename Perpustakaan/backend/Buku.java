@@ -149,6 +149,49 @@ public class Buku {
         return ListBuku;
     }
 
+    // Buku yang tersedia = tidak sedang dipinjam (tidak ada peminjaman dengan tanggalkembali NULL).
+    // Keyword boleh kosong untuk menampilkan semua buku tersedia.
+    public ArrayList<Buku> getTersedia(String keyword) {
+        ArrayList<Buku> ListBuku = new ArrayList();
+
+        String kw = keyword == null ? "" : keyword.trim().replace("\\", "\\\\").replace("'", "''");
+
+        String sql = "SELECT b.idbuku AS idbuku, b.judul AS judul, b.penerbit AS penerbit, "
+                + " b.penulis AS penulis, k.idkategori AS idkategori, "
+                + " k.nama AS nama, k.keterangan AS keterangan "
+                + " FROM buku b "
+                + " LEFT JOIN kategori k ON b.idkategori = k.idkategori "
+                + " WHERE NOT EXISTS (SELECT 1 FROM peminjaman p "
+                + "                   WHERE p.idbuku = b.idbuku AND p.tanggalkembali IS NULL) ";
+
+        if (!kw.isEmpty()) {
+            sql += " AND (b.judul LIKE '%" + kw + "%' "
+                    + " OR b.penerbit LIKE '%" + kw + "%' "
+                    + " OR b.penulis LIKE '%" + kw + "%') ";
+        }
+
+        ResultSet rs = DBHelper.selectQuery(sql);
+
+        try {
+            while (rs.next()) {
+                Buku buku = new Buku();
+                buku.setIdbuku(rs.getInt("idbuku"));
+                buku.getKategori().setIdkategori(rs.getInt("idkategori"));
+                buku.getKategori().setNama(rs.getString("nama"));
+                buku.getKategori().setKeterangan(rs.getString("keterangan"));
+                buku.setJudul(rs.getString("judul"));
+                buku.setPenerbit(rs.getString("penerbit"));
+                buku.setPenulis(rs.getString("penulis"));
+
+                ListBuku.add(buku);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return ListBuku;
+    }
+
     public void save() {
         if (getById(idbuku).getIdbuku() == 0) {
             String SQL = "INSERT INTO buku (judul, idkategori, penulis, penerbit) VALUES('"

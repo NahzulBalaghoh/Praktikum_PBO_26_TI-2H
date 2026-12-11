@@ -24,6 +24,7 @@ public class Dashboard extends JFrame
         menu(latar, 2, "KATEGORI", () -> new FrmKategori());
         menu(latar, 3, "PEMINJAMAN", () -> new FrmPeminjaman());
         menu(latar, 4, "STATUS DENDA", () -> new FrmStatusDenda());
+        menu(latar, 5, "BUKU TERSEDIA", () -> new FrmBukuTersedia());
 
         pack();
         setLocationRelativeTo(null);
@@ -32,7 +33,7 @@ public class Dashboard extends JFrame
     private void menu(JPanel latar, int urutan, String teks, Supplier<JFrame> form)
     {
         Menu tombol = new Menu(urutan, teks);
-        tombol.setBounds(100 + urutan * 190, 330, 140, 116);
+        tombol.setBounds(55 + urutan * 170, 330, 140, 116);
             tombol.addActionListener(e -> {
                 JPanel halaman = (JPanel) form.get().getContentPane();
 
@@ -144,7 +145,7 @@ public class Dashboard extends JFrame
                 g.setColor(gelap);
                 g.fillPolygon(new int[] {23, 33, 33, 28, 23}, new int[] {2, 2, 16, 12, 16}, 5);
             }
-            else                   
+            else if(ikon == 4)
             {
                 g.fillRoundRect(5, 6, 40, 36, 8, 8);
                 g.drawLine(15, 2, 15, 9);
@@ -153,6 +154,18 @@ public class Dashboard extends JFrame
                 g.drawLine(7, 17, 43, 17);
                 g.fillRoundRect(33, 25, 6, 12, 4, 4);
                 g.fillOval(33, 39, 6, 6);
+            }
+            else
+            {
+                g.setColor(Color.WHITE);
+                g.fillRoundRect(3, 2, 32, 40, 6, 6);
+                g.setColor(gelap);
+                g.drawLine(9, 12, 28, 12);
+                g.drawLine(9, 20, 22, 20);
+                g.fillOval(28, 26, 20, 20);
+                g.setColor(Color.WHITE);
+                g.drawLine(33, 36, 37, 40);
+                g.drawLine(37, 40, 44, 31);
             }
         }
     }
